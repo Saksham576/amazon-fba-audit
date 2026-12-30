@@ -2,6 +2,20 @@
 
 An offline-first, deterministic Python engine designed to parse official Amazon Selling Partner API (SP-API v2021-06-30) report data, execute mathematical crosswalks against Amazon Seller Central reimbursement policies, and generate audit-ready dispute deliverables.
 
+
+## Architecture and validation
+
+```mermaid
+flowchart LR
+  A[SP-API report files] --> B[Report parsing]
+  B --> C[Deterministic reconciliation]
+  C --> D[Policy and claim validity checks]
+  D --> E[Idempotent claim IDs]
+  E --> F[CSV JSON and audit dossiers]
+```
+
+For implementation details, see [PROJECT.md](PROJECT.md). The repository includes [test infrastructure](TEST_INFRA.md) and [test readiness notes](TEST_READY.md). Use sample or authorized, appropriately redacted report data for demonstrations, and review proposed claims before submission.
+
 ## Key Features
 
 1. **Authoritative SP-API Ingestion**:
